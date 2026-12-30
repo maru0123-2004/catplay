@@ -26,5 +26,5 @@ uuid = { version = "1.16.0", default-features = false, features = [
     "rng-rand",
 ] }
 
-libusb1-sys = { version = "0.7.0", default-features = false }
+libusb1-sys = { version = "0.7.0", default-features = false, features = ["vendored"] }
 futures = "0.3.31"

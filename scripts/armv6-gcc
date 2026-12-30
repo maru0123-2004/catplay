@@ -1,0 +1,23 @@
+#!/bin/sh
+set -eu
+
+: "${PI_ZERO_SYSROOT:?Set PI_ZERO_SYSROOT to an ARMv6 hard-float Raspberry Pi OS sysroot}"
+compiler=${PI_ZERO_CC:-arm-linux-gnueabihf-gcc}
+runtime_dir=${PI_ZERO_GCC_RUNTIME_DIR:?Set PI_ZERO_GCC_RUNTIME_DIR to the Raspbian ARMv6 GCC runtime directory}
+if [ -n "${PI_ZERO_GCC_EXEC_PREFIX:-}" ]; then
+    export GCC_EXEC_PREFIX="$PI_ZERO_GCC_EXEC_PREFIX"
+fi
+
+if [ ! -f "$runtime_dir/libgcc.a" ] || [ ! -f "$runtime_dir/crtbegin.o" ]; then
+    echo "Missing ARMv6 libgcc runtime files in $runtime_dir" >&2
+    exit 1
+fi
+
+exec "$compiler" \
+    --sysroot="$PI_ZERO_SYSROOT" \
+    -B"$runtime_dir/" \
+    -mcpu=arm1176jzf-s \
+    -mfpu=vfp \
+    -mfloat-abi=hard \
+    -marm \
+    "$@"
