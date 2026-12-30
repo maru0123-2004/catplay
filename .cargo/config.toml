@@ -1,0 +1,4 @@
+[target.arm-unknown-linux-gnueabihf]
+# Raspberry Pi Zero (ARM1176JZF-S). The target triple provides the Linux
+# 32-bit hard-float ABI with an ARMv6/VFPv2 baseline.
+rustflags = ["-C", "target-cpu=arm1176jzf-s"]
